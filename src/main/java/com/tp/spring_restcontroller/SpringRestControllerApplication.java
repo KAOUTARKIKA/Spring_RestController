@@ -16,18 +16,4 @@ public class SpringRestControllerApplication {
     public static void main(String[] args) {
         SpringApplication.run(SpringRestControllerApplication.class, args);
     }
-
-    @Bean
-    CommandLineRunner start(CompteRepository compteRepository) {
-        return args -> {
-            compteRepository.save(new Compte(null, Math.random() * 9000, new Date(), TypeCompte.EPARGNE));
-            compteRepository.save(new Compte(null, Math.random() * 9000, new Date(), TypeCompte.COURANT));
-            compteRepository.save(new Compte(null, Math.random() * 9000, new Date(), TypeCompte.EPARGNE));
-
-            System.out.println("=== Comptes initialisés ===");
-            compteRepository.findAll().forEach(c -> {
-                System.out.println(c.toString());
-            });
-        };
-    }
 }
