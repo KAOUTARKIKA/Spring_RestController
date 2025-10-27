@@ -12,7 +12,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/banque")
-@CrossOrigin(origins = "http://localhost:3000") // ⬅️ Ajouter cette ligne
 public class CompteController {
 
     @Autowired
